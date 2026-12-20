@@ -1,6 +1,12 @@
-# ─── Homebrew on Linux ───────────────────────────────────────────────
-# Keep this first: most interactive CLI tools are installed by Linuxbrew.
-eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv zsh)"
+# ─── Homebrew ────────────────────────────────────────────────────────
+# Keep this first: most interactive CLI tools are installed by Homebrew.
+for brew_prefix in /opt/homebrew /usr/local /home/linuxbrew/.linuxbrew; do
+    if [[ -x "$brew_prefix/bin/brew" ]]; then
+        eval "$("$brew_prefix/bin/brew" shellenv zsh)"
+        break
+    fi
+done
+unset brew_prefix
 
 
 # ─── PATH ────────────────────────────────────────────────────────────
@@ -37,8 +43,12 @@ bindkey '^[[B' down-line-or-beginning-search
 
 
 # ─── Colors ──────────────────────────────────────────────────────────
-# GNU coreutils colors.
-eval "$(dircolors -b)"
+# GNU coreutils colors; Homebrew prefixes the commands with g on macOS.
+if command -v dircolors &>/dev/null; then
+    eval "$(dircolors -b)"
+elif command -v gdircolors &>/dev/null; then
+    eval "$(gdircolors -b)"
+fi
 
 # ─── Zsh completion ──────────────────────────────────────────────────
 # Homebrew zsh-completions must be in fpath before compinit.
@@ -105,7 +115,11 @@ fi
 
 
 # ─── Aliases ─────────────────────────────────────────────────────────
-alias ls='ls --color=auto'
+if [[ "$OSTYPE" == darwin* ]]; then
+    alias ls='ls -G'
+else
+    alias ls='ls --color=auto'
+fi
 
 alias l='eza -lh --git'
 alias ll='eza -lah --git'

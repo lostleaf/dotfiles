@@ -1,26 +1,27 @@
 # dotfiles
 
-Personal dotfiles for zsh, Starship, and Vim on Linux.
+Personal dotfiles for zsh, Starship, and Vim.
 
 ## Contents
 
-- `.zshrc`: shell history, completion, autosuggestions, syntax highlighting, fzf, zoxide, and eza aliases.
-- `.config/starship.toml`: a Gruvbox Dark prompt with Nerd Font icons.
-- `.vim/vimrc`: file type detection, encoding detection, search, indentation, commenting, and the desert color scheme.
+- `zshrc` → `~/.zshrc`: shell history, completion, autosuggestions, syntax highlighting, fzf, zoxide, and eza aliases.
+- `starship.toml` → `~/.config/starship.toml`: a Gruvbox Dark prompt with Nerd Font icons.
+- `vimrc` → `~/.vim/vimrc`: file type detection, encoding detection, search, indentation, commenting, and the desert color scheme.
 
 ## Requirements
 
 - zsh
 - Git
 - GNU coreutils
-- Linuxbrew
+- Homebrew
 - Vim with the bundled `comment` package
 - A Nerd Font for the Starship icons; JetBrainsMono Nerd Font Mono is recommended
 
-Install the shell tools with Linuxbrew:
+Install the shell tools with Homebrew:
 
 ```bash
 brew install \
+  coreutils \
   zsh-completions zsh-autosuggestions zsh-syntax-highlighting \
   fzf fd zoxide eza starship
 ```
@@ -29,6 +30,11 @@ Install the recommended font:
 
 ```bash
 brew install --cask font-jetbrains-mono-nerd-font
+```
+
+On Linux, refresh the font cache:
+
+```bash
 fc-cache -f
 ```
 
@@ -43,12 +49,16 @@ git clone git@github.com:lostleaf/dotfiles.git
 cd dotfiles
 ```
 
-Copy the configuration files to their expected locations:
+Copy each file to its target path:
 
 ```bash
-install -D -m 0644 .zshrc ~/.zshrc
-install -D -m 0644 .config/starship.toml ~/.config/starship.toml
-install -D -m 0644 .vim/vimrc ~/.vim/vimrc
+cp zshrc ~/.zshrc
+
+mkdir -p ~/.config
+cp starship.toml ~/.config/starship.toml
+
+mkdir -p ~/.vim
+cp vimrc ~/.vim/vimrc
 ```
 
 Start a new zsh session:
