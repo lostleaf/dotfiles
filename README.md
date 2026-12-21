@@ -1,21 +1,24 @@
 # dotfiles
 
-Personal dotfiles for zsh, Starship, and Vim.
+Personal dotfiles for zsh, Starship, Vim, and Ghostty.
 
 ## Contents
 
 - `zshrc` → `~/.zshrc`: shell history, completion, autosuggestions, syntax highlighting, fzf, zoxide, and eza aliases.
 - `starship.toml` → `~/.config/starship.toml`: a Gruvbox Dark prompt with Nerd Font icons.
 - `vimrc` → `~/.vim/vimrc`: file type detection, encoding detection, search, indentation, commenting, and the desert color scheme.
+- `config.ghostty` → `~/.config/ghostty/config.ghostty`: Selenized Black, JetBrainsMono Nerd Font Mono with Chinese fallback, and Linux keybindings.
 
 ## Requirements
 
 - zsh
 - Git
+- Ghostty 1.4 or newer
 - GNU coreutils
 - Homebrew
 - Vim with the bundled `comment` package
 - A Nerd Font for the Starship icons; JetBrainsMono Nerd Font Mono is recommended
+- Noto Sans Mono CJK SC for Chinese font fallback in Ghostty
 
 Install the shell tools with Homebrew:
 
@@ -59,6 +62,9 @@ cp starship.toml ~/.config/starship.toml
 
 mkdir -p ~/.vim
 cp vimrc ~/.vim/vimrc
+
+mkdir -p ~/.config/ghostty
+cp config.ghostty ~/.config/ghostty/config.ghostty
 ```
 
 Start a new zsh session:
