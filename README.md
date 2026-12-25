@@ -82,17 +82,13 @@ Keep these optional files outside the repository. Only source files you trust.
 
 ## Ghostty (optional)
 
-Use the same [configuration](config.ghostty) with Ghostty 1.4 or newer on
-macOS and Linux. It uses Selenized Black and keeps the native keyboard
-shortcuts on each platform. Skip this section on SSH servers.
-
-Install JetBrainsMono Nerd Font Mono and Noto Sans Mono CJK SC on the
-machine running Ghostty. Homebrew provides the first font. For Chinese
-text, install the [Noto CJK fonts](https://github.com/notofonts/noto-cjk)
-or use your distribution's Noto CJK package.
+For Ghostty 1.4+ on macOS and Linux, install both fonts with Homebrew
+and copy the [shared configuration](config.ghostty). Skip this on SSH servers.
 
 ```sh
-brew install --cask font-jetbrains-mono-nerd-font
+brew install --cask font-jetbrains-mono-nerd-font font-noto-sans-mono-cjk-sc
+if [ "$(uname -s)" = Linux ]; then fc-cache -f; fi
+
 mkdir -p ~/.config/ghostty
 cp config.ghostty ~/.config/ghostty/config.ghostty
 ```
