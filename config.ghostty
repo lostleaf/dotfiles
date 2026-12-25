@@ -1,80 +1,30 @@
-# ============================================
-# Ghostty Terminal - My Linux Config
-# ============================================
-# Location: ~/.config/ghostty/config.ghostty
-# Hot reload: Ctrl+Shift+,
-#
-# Reference: config shared by zhangchitc
-# https://gist.github.com/zhangchitc/7dead7c1b517390e061e07759ed80277
-#
-# Linux Mint adaptation of:
+# Ghostty 1.4+ on macOS and Linux
 # https://paragraph.com/@lostleaf/posts/switching-from-iterm2-to-ghostty
-#
-# Adjustments from the macOS config:
-# - Font: JetBrainsMono Nerd Font Mono with a Simplified Chinese fallback
-# - Theme: Selenized Black
-# - Transparency: solid background
-# - Keybinds: Linux Ctrl-based shortcuts
-# - Clipboard: copy selections to both the system and selection clipboards
-# - Single instance: match the Mint menu and D-Bus launchers
-# - Quick Terminal: disabled because Cinnamon/X11 is unsupported
+# https://gist.github.com/zhangchitc/7dead7c1b517390e061e07759ed80277
 
-# --- Font & Typography ---
+# Typography
 font-family = "JetBrainsMono Nerd Font Mono"
 font-family = "Noto Sans Mono CJK SC"
 font-size = 12
 
-# --- Theme ---
+# Theme
 theme = "Selenized Black"
-# Increase ANSI faint/dim text opacity on the Selenized Black theme
 faint-opacity = 0.8
 minimum-contrast = 3
 bold-color = bright
 
-# --- Window Appearance ---
+# Window
 window-padding-x = 6
 window-padding-y = 0
 
-# --- Cursor ---
-# Non-blinking block cursor
+# Cursor and shell integration
 cursor-style = block
 cursor-style-blink = false
 shell-integration-features = no-cursor,ssh-terminfo,ssh-env
 
-# --- Mouse & Clipboard ---
-# Hide the mouse pointer while typing
+# Mouse and clipboard
 mouse-hide-while-typing = true
-# Support both Ctrl+Shift+V and middle-click paste
 copy-on-select = both
 
-# --- Security ---
-# Prevent malicious content from injecting commands via the clipboard
-clipboard-paste-protection = true
-clipboard-paste-bracketed-safe = true
-
-# --- Shell Integration ---
-# Auto-detect zsh/bash/fish and inject integration scripts
-shell-integration = detect
-
-# --- Performance ---
-# ~25MB scrollback buffer
-scrollback-limit-bytes = 25000000
-
-# --- Linux Application Behavior ---
-# Match the Mint menu entry: ghostty --gtk-single-instance=true
-gtk-single-instance = true
-
-# --- Keybinds ---
-# Tabs: use separate tabs for different SSH connections
-keybind = ctrl+shift+t=new_tab
-keybind = ctrl+shift+arrow_left=previous_tab
-keybind = ctrl+shift+arrow_right=next_tab
-keybind = ctrl+shift+w=close_surface
-
-# Font size
-keybind = ctrl+plus=increase_font_size:1
-keybind = ctrl+minus=decrease_font_size:1
-keybind = ctrl+zero=reset_font_size
-
-# Hot reload the config file
-keybind = ctrl+shift+comma=reload_config
+# Optional machine-specific overrides
+config-file = ?config.local.ghostty
