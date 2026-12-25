@@ -1,7 +1,7 @@
 # dotfiles
 
 Personal Zsh, Starship, and Vim settings for macOS and Linux workstations
-and SSH servers. The Linux Ghostty configuration is optional.
+and SSH servers. Ghostty is optional on both macOS and Linux.
 
 ## Prerequisites
 
@@ -80,19 +80,37 @@ Keep these optional files outside the repository. Only source files you trust.
 - `~/.zshrc.local` loads after the prompt and before syntax highlighting.
   Use it for host-specific aliases, functions, and overrides.
 
-## Optional Linux desktop setup
+## Ghostty (optional)
 
-The [Ghostty configuration](config.ghostty) targets Ghostty 1.4 or newer
-on Linux. It uses Selenized Black, Linux keybindings, JetBrainsMono Nerd
-Font Mono, and Noto Sans Mono CJK SC for Chinese text. Install the fonts
-on the desktop and refresh the font cache.
+Use the same [configuration](config.ghostty) with Ghostty 1.4 or newer on
+macOS and Linux. It uses Selenized Black and keeps the native keyboard
+shortcuts on each platform. Skip this section on SSH servers.
+
+Install JetBrainsMono Nerd Font Mono and Noto Sans Mono CJK SC on the
+machine running Ghostty. Homebrew provides the first font. For Chinese
+text, install the [Noto CJK fonts](https://github.com/notofonts/noto-cjk)
+or use your distribution's Noto CJK package.
 
 ```sh
 brew install --cask font-jetbrains-mono-nerd-font
-fc-cache -f
 mkdir -p ~/.config/ghostty
 cp config.ghostty ~/.config/ghostty/config.ghostty
 ```
+
+On macOS, check `~/Library/Application Support/com.mitchellh.ghostty/`
+for existing settings that may override the shared configuration.
+
+### Per-machine overrides
+
+The shared font size is 12 pt. To use 14 pt on a MacBook, for example,
+add this line to `~/.config/ghostty/config.local.ghostty` and reload Ghostty.
+
+```ini
+font-size = 14
+```
+
+Ghostty loads this optional file last. Leave it out to use the shared
+settings. Copying the shared configuration again preserves local overrides.
 
 ## License
 
