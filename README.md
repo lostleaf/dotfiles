@@ -64,7 +64,7 @@ shell is listed in `/etc/shells`.
 - Zsh shares history across sessions. Type a prefix and press Up or Down
   to search. Run `d` to list recent directories and `cd -1` to revisit the previous one.
 - With eza installed, use `l`, `ll`, `lt`, and `lt2`. Without eza, `l` and `ll` use ls.
-- Starship uses a Gruvbox Dark prompt and shows the hostname over SSH.
+- Starship uses a Gruvbox Dark prompt and shows the hostname locally and over SSH.
   Install a Nerd Font on the machine running the terminal emulator.
   If Starship is missing, Zsh shows the user, host, and working directory.
 - Vim uses the desert color scheme. When the bundled comment package
