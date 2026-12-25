@@ -87,11 +87,11 @@ and copy the [shared configuration](config.ghostty). Skip this on SSH servers.
 
 ```sh
 brew install --cask font-jetbrains-mono-nerd-font font-noto-sans-mono-cjk-sc
-if [ "$(uname -s)" = Linux ]; then fc-cache -f; fi
-
 mkdir -p ~/.config/ghostty
 cp config.ghostty ~/.config/ghostty/config.ghostty
 ```
+
+On Linux, run `fc-cache -f` to refresh the font cache.
 
 On macOS, check `~/Library/Application Support/com.mitchellh.ghostty/`
 for existing settings that may override the shared configuration.
