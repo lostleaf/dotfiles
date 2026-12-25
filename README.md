@@ -1,76 +1,97 @@
 # dotfiles
 
-Personal dotfiles for zsh, Starship, Vim, and Ghostty.
+Personal Zsh, Starship, and Vim settings for macOS and Linux workstations
+and SSH servers. The Linux Ghostty configuration is optional.
 
-## Contents
+## Prerequisites
 
-- `zshrc` → `~/.zshrc`: shell history, completion, autosuggestions, syntax highlighting, fzf, zoxide, and eza aliases.
-- `starship.toml` → `~/.config/starship.toml`: a Gruvbox Dark prompt with Nerd Font icons.
-- `vimrc` → `~/.vim/vimrc`: file type detection, encoding detection, search, indentation, commenting, and the desert color scheme.
-- `config.ghostty` → `~/.config/ghostty/config.ghostty`: Selenized Black, JetBrainsMono Nerd Font Mono with Chinese fallback, and Linux keybindings.
+Use the system package manager for Zsh, Git, Vim, and build tools.
+Homebrew manages the interactive CLI tools listed in [Brewfile](Brewfile).
 
-## Requirements
+### macOS
 
-- zsh
-- Git
-- Ghostty 1.4 or newer
-- GNU coreutils
-- Homebrew
-- Vim with the bundled `comment` package
-- A Nerd Font for the Starship icons; JetBrainsMono Nerd Font Mono is recommended
-- Noto Sans Mono CJK SC for Chinese font fallback in Ghostty
+Install the Xcode Command Line Tools if needed.
 
-Install the shell tools with Homebrew:
-
-```bash
-brew install \
-  coreutils \
-  zsh-completions zsh-autosuggestions zsh-syntax-highlighting \
-  fzf fd zoxide eza starship
+```sh
+xcode-select --install
 ```
 
-Install the recommended font:
+### Debian and derivatives (APT)
 
-```bash
-brew install --cask font-jetbrains-mono-nerd-font
+```sh
+sudo apt update
+sudo apt install build-essential procps curl file git zsh vim
 ```
 
-On Linux, refresh the font cache:
+### RHEL and derivatives (DNF)
 
-```bash
-fc-cache -f
+```sh
+sudo dnf group install "Development Tools"
+sudo dnf install procps-ng curl file git zsh vim-enhanced
 ```
-
-Select `JetBrainsMono Nerd Font Mono` in your terminal preferences.
 
 ## Installation
 
-Clone the repository:
+Install [Homebrew](https://brew.sh/) under your regular user account.
+Follow the installer's shell setup instructions so that `brew` works in
+the current session. The Zsh configuration checks `/opt/homebrew`,
+`/usr/local`, and `/home/linuxbrew/.linuxbrew` on startup.
 
-```bash
-git clone git@github.com:lostleaf/dotfiles.git
+```sh
+git clone https://github.com/lostleaf/dotfiles.git
 cd dotfiles
+brew bundle
 ```
 
-Copy each file to its target path:
+Back up any existing settings before copying. Review `~/.env` and
+`~/.zshrc.local` first. Interactive Zsh sessions execute both files if
+they are readable.
 
-```bash
+```sh
+mkdir -p ~/.config ~/.vim
 cp zshrc ~/.zshrc
-
-mkdir -p ~/.config
 cp starship.toml ~/.config/starship.toml
-
-mkdir -p ~/.vim
 cp vimrc ~/.vim/vimrc
+exec zsh
+```
 
+`exec zsh` switches the current session. To use Zsh on future logins,
+run `chsh -s "$(command -v zsh)"` if your system supports it and the
+shell is listed in `/etc/shells`.
+
+## Shell and editor
+
+- Zsh shares history across sessions. Type a prefix and press Up or Down
+  to search. Run `d` to list recent directories and `cd -1` to revisit the previous one.
+- With eza installed, use `l`, `ll`, `lt`, and `lt2`. Without eza, `l` and `ll` use ls.
+- Starship uses a Gruvbox Dark prompt and shows the hostname locally and over SSH.
+  Install a Nerd Font on the machine running the terminal emulator.
+  If Starship is missing, Zsh shows the user, host, and working directory.
+- Vim uses the desert color scheme. When the bundled comment package
+  is available, use `gcc` to toggle a line comment or `gc` with a motion.
+
+## Local configuration
+
+Keep these optional files outside the repository. Only source files you trust.
+
+- `~/.env` loads after PATH setup. Use shell-compatible exports such as
+  `export DATA_ROOT="$HOME/data"`. Child processes inherit exported values.
+  Keep service credentials in the service's own environment.
+- `~/.zshrc.local` loads after the prompt and before syntax highlighting.
+  Use it for host-specific aliases, functions, and overrides.
+
+## Optional Linux desktop setup
+
+The [Ghostty configuration](config.ghostty) targets Ghostty 1.4 or newer
+on Linux. It uses Selenized Black, Linux keybindings, JetBrainsMono Nerd
+Font Mono, and Noto Sans Mono CJK SC for Chinese text. Install the fonts
+on the desktop and refresh the font cache.
+
+```sh
+brew install --cask font-jetbrains-mono-nerd-font
+fc-cache -f
 mkdir -p ~/.config/ghostty
 cp config.ghostty ~/.config/ghostty/config.ghostty
-```
-
-Start a new zsh session:
-
-```bash
-exec zsh
 ```
 
 ## License

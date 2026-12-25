@@ -32,7 +32,7 @@ set softtabstop=4 " Tab/Backspace width in insert mode
 set expandtab " insert spaces instead of tab characters
 
 " Commenting
-packadd comment " gcc toggles current line; gc works with motions/selections
+silent! packadd comment " gcc toggles current line; gc works with motions/selections
 
 " Colors
 colorscheme desert " built-in color scheme

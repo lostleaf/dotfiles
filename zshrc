@@ -11,8 +11,12 @@ unset brew_prefix
 
 # ─── PATH ────────────────────────────────────────────────────────────
 # Add user-installed commands, including pipx apps.
-if [[ ":${PATH}:" != *":$HOME/.local/bin:"* ]]; then
-    path+=("$HOME/.local/bin")
+typeset -U path
+path+=("$HOME/.local/bin")
+
+# Only source trusted, shell-compatible exports.
+if [[ -r "$HOME/.env" ]]; then
+    source "$HOME/.env"
 fi
 
 
@@ -52,7 +56,9 @@ fi
 
 # ─── Zsh completion ──────────────────────────────────────────────────
 # Homebrew zsh-completions must be in fpath before compinit.
-fpath=("$HOMEBREW_PREFIX/share/zsh-completions" $fpath)
+if [[ -n "$HOMEBREW_PREFIX" && -d "$HOMEBREW_PREFIX/share/zsh-completions" ]]; then
+    fpath=("$HOMEBREW_PREFIX/share/zsh-completions" $fpath)
+fi
 
 # Interactive completion menu with arrow-key navigation.
 zmodload zsh/complist
@@ -77,7 +83,7 @@ zstyle ':completion:*' list-colors ${(s.:.)LS_COLORS}
 ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=8'
 ZSH_AUTOSUGGEST_STRATEGY=(history completion)
 
-if [[ -r "$HOMEBREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh" ]]; then
+if [[ -n "$HOMEBREW_PREFIX" && -r "$HOMEBREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh" ]]; then
     source "$HOMEBREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
 fi
 
@@ -121,20 +127,32 @@ else
     alias ls='ls --color=auto'
 fi
 
-alias l='eza -lh --git'
-alias ll='eza -lah --git'
-alias lt='eza --tree'
-alias lt2='lt --level=2'
+if command -v eza &>/dev/null; then
+    alias l='eza -lh --git'
+    alias ll='eza -lah --git'
+    alias lt='eza --tree'
+    alias lt2='lt --level=2'
+else
+    alias l='ls -lh'
+    alias ll='ls -lah'
+fi
 
 
 # ─── Starship prompt ─────────────────────────────────────────────────
 if command -v starship &>/dev/null; then
     eval "$(starship init zsh)"
+else
+    PROMPT='%F{green}%n@%m%f %F{blue}%~%f %# '
+fi
+
+# Load machine-specific aliases and functions before syntax highlighting.
+if [[ -r "$HOME/.zshrc.local" ]]; then
+    source "$HOME/.zshrc.local"
 fi
 
 
 # ─── Syntax highlighting ─────────────────────────────────────────────
 # Keep this last so it sees widgets created by completion/fzf/etc.
-if [[ -r "$HOMEBREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh" ]]; then
+if [[ -n "$HOMEBREW_PREFIX" && -r "$HOMEBREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh" ]]; then
     source "$HOMEBREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
 fi
