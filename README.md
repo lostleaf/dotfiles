@@ -16,14 +16,14 @@ Install the Xcode Command Line Tools if needed.
 xcode-select --install
 ```
 
-### Ubuntu Server 26.04 and Linux Mint
+### Debian and derivatives (APT)
 
 ```sh
 sudo apt update
 sudo apt install build-essential procps curl file git zsh vim
 ```
 
-### Rocky Linux 10
+### RHEL and derivatives (DNF)
 
 ```sh
 sudo dnf group install "Development Tools"
